@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At one leaf per centre the tree is a four-vertex path. At zero the helper gives the central edge and the positivity guard excludes that case from the problem.",
+      "clause": "balanced-double-star",
+      "conclusion": "This gives precisely the source tree on twice the leaf count plus two vertices.",
+      "definitions": "Bool gives two centres and the two tagged Fin a summands give disjoint leaf sets. The adjacency cases join distinct centres, attach each leaf to its designated centre in both orientations, and forbid leaf-to-leaf edges.",
+      "dependencies": "The prior review verified this graph on the identical target. Its adjacency uses Mathlib SimpleGraph and the finite tagged vertex type.",
+      "hypotheses": "The problem is balanced and the positivity guard is applied in problem91AvoidingLeafCounts. The graph helper takes any natural argument.",
+      "nonvacuity": "Both centres exist for every count, and both leaf sets are non-empty at every admissible count.",
+      "quantifiers": "One source tree for each positive natural leaf count, with that same count at each centre.",
+      "scope_and_credit": "The paper defines the double star in Section 1. The target credits Trureturing’s SixLeafWitness for the graph definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The host has four vertices at one leaf per centre and fourteen at six. A constant labelling is admissible.",
+      "clause": "three-colouring",
+      "conclusion": "The formal colouring type covers exactly the source colourings at the tested graph order.",
+      "definitions": "TopEdgeLabeling of Fin (2 * a + 2) by Fin 3 is an edge labelling of the complete graph at the order of the tree. Fin 3 indexes the same three available colours as the paper’s palette.",
+      "dependencies": "The prior review verified the colouring type on the identical target. It uses Mathlib TopEdgeLabeling.",
+      "hypotheses": "The definition imposes no surjectivity requirement. The target specializes the source’s general complete-graph order to the spanning threshold.",
+      "nonvacuity": "There is an available colour and the constant labelling is a legal colouring at each tested order.",
+      "quantifiers": "All assignments of an available colour to each unordered edge of the complete graph are allowed.",
+      "scope_and_credit": "Section 1 explicitly permits unused colours. The paper supplies the colouring convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For smaller hosts an injection is impossible by cardinality. Larger host orders are unnecessary for the threshold test.",
+      "clause": "spanning-copy",
+      "conclusion": "The image uses all host vertices and preserves the tree edges. The inequality permits extra edges between image vertices.",
+      "definitions": "The equivalence f between the tree vertices and Fin (2 * a + 2) supplies an embedding. The graph inequality requires the image edges of the tree to occur in the selected host subgraph.",
+      "dependencies": "The prior review verified the spanning-copy predicate on the identical target. It uses Mathlib vertex equivalences, graph map, and the subgraph order.",
+      "hypotheses": "The tree and host have the same finite cardinality at the threshold, so each source injection gives a bijection and each formal equivalence gives a source injection.",
+      "nonvacuity": "An equivalence of vertex sets exists at each tested order. For example a constant colouring supplies a copy by choosing a different colour to omit.",
+      "quantifiers": "A copy requires the existence of a vertex map for the given colouring and omitted colour.",
+      "scope_and_credit": "The paper asks for a subgraph copy. The target credits Trureturing’s SixLeafWitness for its spanning-copy definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unused colour qualifies immediately. If only one colour appears on the tree edges, either of the other two qualifies.",
+      "clause": "omitted-colour",
+      "conclusion": "The tree edges use at most two of the three colours. The omitted colour may be chosen separately for each colouring and copy.",
+      "definitions": "χ.labelGraph c consists of edges labelled c. Its simple-graph complement consists of distinct vertex pairs whose edge has another colour.",
+      "dependencies": "The prior review verified the copy predicate on the identical target. The single graph inequality enforces omission on all tree edges.",
+      "hypotheses": "Every mapped tree edge, including the central edge and both sets of pendant edges, must lie in the complement.",
+      "nonvacuity": "The palette and tree edge set are both non-empty. A colouring that avoids all such copies at the threshold must use all three colours, since an unused colour gives the complete complement.",
+      "quantifiers": "For a fixed colouring, some available colour and some vertex equivalence must work together.",
+      "scope_and_credit": "This is the colour-avoiding subgraph convention in Section 1 of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fewer vertices cannot contain the tree. Failure at the threshold implies failure at every smaller order, and success at the threshold implies success at every larger order.",
+      "clause": "ramsey-threshold",
+      "conclusion": "The Ramsey number exceeds the tree’s vertex count exactly when that leaf count belongs to the avoidance set. If every colouring works at the threshold, the Ramsey number equals the tree’s vertex count by the vertex lower bound.",
+      "definitions": "Membership in problem91AvoidingLeafCounts is positivity together with a colouring at the tree’s order for which Problem91HasSpanningDoubleStarCopy is false.",
+      "dependencies": "The prior review verified the avoidance set on these bytes. Section 1 gives the Ramsey definition and the deletion argument for bad colourings. Restriction and cardinality justify the translation to a single tested order.",
+      "hypotheses": "The test is at the tree’s vertex count. The source’s guarantee is monotone in the host order because a colouring of a larger complete graph restricts to any complete subgraph of the tested order.",
+      "nonvacuity": "There are colourings at each tested order. The ordinary finite Ramsey theorem also gives a finite order with a monochromatic tree copy, which suffices for the source’s least-order definition.",
+      "quantifiers": "At each positive leaf count, the Ramsey guarantee quantifies over every colouring of a host of a given order. Its failure at the threshold is existence of a colouring for which every colour and vertex map fail.",
+      "scope_and_credit": "The avoidance set encodes the comparison asked for in the first sentence of Problem 9.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fourteen is exactly the number of vertices of this tree. This clause supplies a lower bound of fifteen for the Ramsey number.",
+      "clause": "six-leaf-witness",
+      "conclusion": "The Ramsey number for the balanced double star with six leaves per centre strictly exceeds fourteen.",
+      "definitions": "Membership of six is the membership conjunct of IsLeast. The host size is fourteen when a is six.",
+      "dependencies": "The prior approval records Problem91.result at the pinned Trureturing revision as the upstream result used by the bridge. The source correspondence uses membership and the threshold equivalence.",
+      "hypotheses": "Six satisfies the positivity guard. The colouring is quantified over the full palette of three available colours.",
+      "nonvacuity": "IsLeast requires six itself to belong to the avoidance set, so an empty avoidance set cannot satisfy the target.",
+      "quantifiers": "There exists a three-colouring at six leaves per centre such that no choice of omitted colour and vertex equivalence gives the prescribed tree copy.",
+      "scope_and_credit": "This is the existence obligation for the minimum asked for in the paper’s first sentence. The upstream result supplies the solution credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is included and agrees with the source’s Theorem 3.1. Five is the last count below six. Zero is excluded by the positivity guard.",
+      "clause": "smaller-positive-counts",
+      "conclusion": "At each of those five counts the Ramsey number equals the tree’s vertex count. Conversely, those five guarantees exclude every positive count below six from the avoidance set.",
+      "definitions": "The lower-bound conjunct of IsLeast rules out membership of each smaller count. On positive counts, absence of an avoiding colouring is classically equivalent to a copy for every colouring.",
+      "dependencies": "The prior approval records the same minimum on the identical target. The logical conversion uses positivity, the order on natural numbers, and classical quantifier duality.",
+      "hypotheses": "The exact host orders for the five positive counts are four, six, eight, ten and twelve, respectively.",
+      "nonvacuity": "Each of the five colouring types is inhabited and each host has the required number of vertices. Each guarantee asserts the existence of a copy for the given colouring.",
+      "quantifiers": "For each of one, two, three, four and five, every three-colouring of the corresponding complete graph has some omitted colour and some spanning copy.",
+      "scope_and_credit": "These are all smaller cases required for the minimum. The answer includes equality at the counts two through five among the paper’s separately listed cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Six lies in the paper’s stated range from two through ten. Above six the lower-bound conjunct is automatic for any member of the set.",
+      "clause": "least-positive-count",
+      "conclusion": "The least positive leaf count with strict excess is six. The six-leaf witness and the five smaller guarantees also imply the formal IsLeast proposition.",
+      "definitions": "IsLeast combines membership of the candidate with its being a lower bound for all members. The set comprehension encodes positivity and failure of the Ramsey guarantee at the tree’s order.",
+      "dependencies": "The prior review states IsLeast problem91AvoidingLeafCounts 6 for the same SHA-256. The paper’s stated range is background and follows for this answer without adding a hypothesis.",
+      "hypotheses": "The source specializes to balanced double stars and three available colours with at least one omitted from the copy.",
+      "nonvacuity": "Membership at six gives an actual witness and makes the minimum unique. The five smaller cases cover all positive natural counts below six.",
+      "quantifiers": "Across all positive natural leaf counts, six belongs to the avoidance set and every member is at least six.",
+      "scope_and_credit": "Khamseh and Safareh posed the minimum in the first sentence of Problem 9.1. The separate general classification beginning in the next sentence lies outside the registered scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "68d1f2331999146da09316d18da90a9b8a2afb67496a8c2730933f435d6ef198",
+  "repository": "lean4human/L4H-20261215-131210-EF81-FirstThreeColourRamseyExcessForBalancedDoubleStars",
+  "reviewer_operation": "site-review-JsJdMoN9hUDXdfyyvz8xdvEP4m66gqpjWFo8VoZ_RY4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper supplies the graph, palette, copy convention, Ramsey definition and exact first-sentence locator. Its Section 1 deletion argument equates strict excess with failure of the spanning-order guarantee. The README recasts the minimum as a claim with answer six and two explicit obligations. The clauses cover the graph, colourings, spanning injections, colour omission, the threshold equivalence, the six-leaf witness, all five smaller positive cases and the least-element conclusion. Every counted case and quantifier is represented, with zero excluded and the paper’s stated bounds respected. The paper’s later classification and Problem 9.2 are outside the registered first sentence. The prior review verified the same graph, colouring, copy predicate, avoidance set and minimum on the identical target digest. The current audit checks their correspondence to the fixed paper and README.",
+  "source_digest": "d714815ea6b12f8dcb81e5e9c205c554156006cf8251f0b6cd0d92326338774c",
+  "target_id": "proposition"
+}
