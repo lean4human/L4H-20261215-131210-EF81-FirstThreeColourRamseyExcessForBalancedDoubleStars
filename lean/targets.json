@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-131210-EF81-FirstThreeColourRamseyExcessForBalancedDoubleStars",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cf22f8d6ac2b025a526d70713cf3a7144bdc5fd70b6770cf60b72a33649da693",
+      "source": {
+        "revision": "4d0b8532b03bdc71bfed2f1227e1713edc2eacb2",
+        "path": "README.md",
+        "sha256": "d714815ea6b12f8dcb81e5e9c205c554156006cf8251f0b6cd0d92326338774c",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Section 9, Problem 9.1, first sentence, p. 7",
+        "prior_credit": "Khamseh and Safareh posed the question and bounded the answer between 2 and 10. Trureturing's Problem91.result gives the exact value 6 using an avoiding colouring on 14 vertices and the exclusion of each positive count below 6."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that the least positive integer $a$ for which $R^3_2(D(a,a))>2a+2$ is $6$. Equivalently, exhibit a three-colouring of $K_{14}$ with no colour-omitting copy of $D(6,6)$ and prove that for each $a\\in\\{1,2,3,4,5\\}$ every three-colouring of $K_{2a+2}$ contains a colour-omitting copy of $D(a,a)$.",
+          "title": "First Ramsey excess for balanced double stars in three colours",
+          "value": "The answer identifies the first leaf count where the order of the double star ceases to guarantee a colour-omitting copy in every three-colouring."
+        },
+        "zh": {
+          "statement": "证明使 $R^3_2(D(a,a))>2a+2$ 成立的最小正整数 $a$ 是 $6$。等价地，给出 $K_{14}$ 的一种三色边染色，使其不含任何至少遗漏一种颜色的 $D(6,6)$ 副本，并证明对每个 $a\\in\\{1,2,3,4,5\\}$，$K_{2a+2}$ 的任意三色边染色都含有一个至少遗漏一种颜色的 $D(a,a)$ 副本。",
+          "title": "三色染色下平衡双星首次出现 Ramsey 超额的叶数",
+          "value": "该值确定了每侧叶数首次达到多少时，只取与双星同阶的完全图便无法保证每种三色边染色都含有遗漏颜色的副本。"
+        }
+      }
+    }
+  }
 }
