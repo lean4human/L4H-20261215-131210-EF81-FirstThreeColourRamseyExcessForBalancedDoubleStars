@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $a$, the balanced double star $D(a,a)$ consists of two adjacent centres, each with its own set of $a$ leaves.",
+      "id": "balanced-double-star",
+      "lean_fragment": "abbrev Problem91BalancedDoubleStarVertices (a : Nat) := Bool ⊕ (Fin a ⊕ Fin a)\n\n/-- The central edge and the two disjoint sets of pendant edges. -/\ndef problem91BalancedDoubleStar (a : Nat) : SimpleGraph (Problem91BalancedDoubleStarVertices a) where\n  Adj u v :=\n    match u, v with\n    | .inl b, .inl d => b ≠ d\n    | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n    | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n    | .inr _, .inr _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A three-colouring assigns one of three available colours to every edge of $K_n$. Colours may be unused.",
+      "id": "three-colouring",
+      "lean_fragment": "abbrev Problem91BalancedDoubleStarColoring (a : Nat) := TopEdgeLabeling (Fin (2 * a + 2)) (Fin 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy is an injective vertex map that preserves the edges of the double star. Extra edges between image vertices are allowed.",
+      "id": "spanning-copy",
+      "lean_fragment": "def Problem91HasSpanningDoubleStarCopy {a : Nat} (χ : Problem91BalancedDoubleStarColoring a) : Prop :=\n  ∃ (c : Fin 3) (f : Problem91BalancedDoubleStarVertices a ≃ Fin (2 * a + 2)),\n    (problem91BalancedDoubleStar a).map f.toEmbedding ≤ (χ.labelGraph c)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The copy omits a colour if that colour occurs on none of its tree edges.",
+      "id": "omitted-colour",
+      "lean_fragment": "def Problem91HasSpanningDoubleStarCopy {a : Nat} (χ : Problem91BalancedDoubleStarColoring a) : Prop :=\n  ∃ (c : Fin 3) (f : Problem91BalancedDoubleStarVertices a ≃ Fin (2 * a + 2)),\n    (problem91BalancedDoubleStar a).map f.toEmbedding ≤ (χ.labelGraph c)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $R^3_2(D(a,a))$ is the least $n$ such that every three-colouring of $K_n$ has a colour-omitting copy of $D(a,a)$.",
+      "id": "ramsey-threshold",
+      "lean_fragment": "def problem91AvoidingLeafCounts : Set Nat :=\n  {a | 1 ≤ a ∧ ∃ χ : Problem91BalancedDoubleStarColoring a, ¬ Problem91HasSpanningDoubleStarCopy χ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exhibit a three-colouring of $K_{14}$ with no colour-omitting copy of $D(6,6)$",
+      "id": "six-leaf-witness",
+      "lean_fragment": "def problem91AvoidingLeafCounts : Set Nat :=\n  {a | 1 ≤ a ∧ ∃ χ : Problem91BalancedDoubleStarColoring a, ¬ Problem91HasSpanningDoubleStarCopy χ}\n\n/-- Khamseh and Safareh, Problem 9.1, first sentence. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast problem91AvoidingLeafCounts 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove that for each $a\\in\\{1,2,3,4,5\\}$ every three-colouring of $K_{2a+2}$ contains a colour-omitting copy of $D(a,a)$.",
+      "id": "smaller-positive-counts",
+      "lean_fragment": "def problem91AvoidingLeafCounts : Set Nat :=\n  {a | 1 ≤ a ∧ ∃ χ : Problem91BalancedDoubleStarColoring a, ¬ Problem91HasSpanningDoubleStarCopy χ}\n\n/-- Khamseh and Safareh, Problem 9.1, first sentence. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast problem91AvoidingLeafCounts 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the least positive integer $a$ for which $R^3_2(D(a,a))>2a+2$ is $6$.",
+      "id": "least-positive-count",
+      "lean_fragment": "def problem91AvoidingLeafCounts : Set Nat :=\n  {a | 1 ≤ a ∧ ∃ χ : Problem91BalancedDoubleStarColoring a, ¬ Problem91HasSpanningDoubleStarCopy χ}\n\n/-- Khamseh and Safareh, Problem 9.1, first sentence. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast problem91AvoidingLeafCounts 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d0b8532b03bdc71bfed2f1227e1713edc2eacb2",
+  "reading": {
+    "en": {
+      "contribution": "The least positive leaf count per centre is six. The complete graph on fourteen vertices admits a three-colouring in which every copy of that double star uses all three colours on its tree edges. With one through five leaves per centre, every three-colouring of the complete graph on the same number of vertices as the tree has a copy whose tree edges omit a colour.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed the minimum question in the opening sentence of the first problem in Section Nine. Trureturing supplies the prior solution and the definitions of the double star and its spanning copies used in the formal statement.",
+      "motivation": "A balanced double star has two adjacent centres with equally many leaves. Khamseh and Safareh ask for the smallest leaf count at which a complete graph with the same number of vertices as the tree can be coloured with three colours so that every copy uses all three.",
+      "statement": "Prove that the least positive integer $a$ for which $R^3_2(D(a,a))>2a+2$ is $6$. Equivalently, exhibit a three-colouring of $K_{14}$ with no colour-omitting copy of $D(6,6)$ and prove that for each $a\\in\\{1,2,3,4,5\\}$ every three-colouring of $K_{2a+2}$ contains a colour-omitting copy of $D(a,a)$.",
+      "title": "First Ramsey excess for balanced double stars in three colours"
+    },
+    "zh": {
+      "contribution": "每个中心的最小正叶子数是六。十四个顶点的完全图存在一种三色边着色，使每个这样的双星副本的树边都用齐三种颜色。每个中心有一至五个叶子时，把与双星顶点数相同的完全图任意三色边着色，都能找到一个双星副本，其树边至少缺少一种颜色。",
+      "credit": "Amir Khamseh 和 Mohammad Hassan Safareh 在第九节第一个问题的首句提出了这个最小值问题。已有解答来自 Trureturing，形式陈述也沿用了其中对双星图和覆盖全部顶点的副本的定义。",
+      "motivation": "平衡双星由两个相邻的中心组成，每个中心连接同样多的叶子。Khamseh 和 Safareh 问，每个中心的叶子数最少是多少，才会使与双星顶点数相同的完全图存在一种三色边着色，使其中每个双星副本的树边都用齐三种颜色。",
+      "statement": "证明使 $R^3_2(D(a,a))>2a+2$ 成立的最小正整数 $a$ 是 $6$。等价地，给出 $K_{14}$ 的一种三色边染色，使其不含任何至少遗漏一种颜色的 $D(6,6)$ 副本，并证明对每个 $a\\in\\{1,2,3,4,5\\}$，$K_{2a+2}$ 的任意三色边染色都含有一个至少遗漏一种颜色的 $D(a,a)$ 副本。",
+      "title": "三色染色下平衡双星首次出现 Ramsey 超额的叶数"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-131210-EF81-FirstThreeColourRamseyExcessForBalancedDoubleStars",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded, one gives a four-vertex path, and five is the largest count ruled out by minimality. The witness at six uses fourteen host vertices. Below the tree order a copy is impossible. At the tree order a copy spans. Above six the least-element claim imposes no additional case decisions.",
+    "correspondence": {
+      "conclusion": "There is an avoiding colouring of the fourteen-vertex complete graph for six leaves per centre. At each positive count below six, every colouring at the tree’s vertex count contains a colour-omitting copy. Consequently the first strict excess occurs at six.",
+      "correspondence": "At the tree’s order an injective copy spans by finite cardinality. Restricting a colouring to smaller complete subgraphs proves monotonicity of the Ramsey guarantee, so strict excess is equivalent to membership of the formal avoidance set. The membership part of IsLeast is the six-leaf witness and its lower-bound part is equivalent to the five universal colouring guarantees.",
+      "definitions": "The paper’s double star in Section 1 specializes to equal leaf counts. The target uses a disjoint sum of two centres and two leaf sets. TopEdgeLabeling models total edge-colouring of a complete graph. An equivalence and the graph inclusion in the complement of one colour class model a spanning subgraph copy omitting that colour.",
+      "hypotheses": "The leaf count is a positive natural number. The graph is finite and simple, the host is complete on as many vertices as the tree, and three colours are available with unused colours permitted. The copy is edge-preserving and extra host edges are permitted.",
+      "reviewer": "site-review-JsJdMoN9hUDXdfyyvz8xdvEP4m66gqpjWFo8VoZ_RY4",
+      "scope": "The registered target answers the first sentence of Problem 9.1. It implies equality with the vertex bound at one through five and strict excess at six. The classification asked for in the second sentence overlaps these results at two through six. Its cases seven through nine and eleven through twenty-seven except fifteen require further results beyond this minimum. Problem 9.2 is outside this target.",
+      "source_statement": "Amir Khamseh and Mohammad Hassan Safareh, arXiv:2612.18292v1, Section 9, Problem 9.1, first sentence, paper page 7 as located by README.md. The fixed HTML anchors the problem at S9.Thmtheorem1. The first sentence asks for the least leaf count yielding strict excess over the tree’s order and records the range from two through ten. README.md states the answer and both equivalent obligations."
+    },
+    "dependencies": "The target solely imports Mathlib. The interpretation uses its finite types, SimpleGraph, TopEdgeLabeling, graph complement and map, and IsLeast. The source bridge is the finite same-order injection-to-bijection fact and restriction of complete-graph colourings. The target comment credits Trureturing’s SixLeafWitness under Apache-2.0. The prior approval identifies Problem91.avoidingLeafCounts and Problem91.result at revision 25e5f6258a4ce0d198de3f95d91fef6637777101 as the pinned proof bridge references. That approval was reused for the matching target digest.",
+    "domains": "Natural leaf counts with the guard 1 ≤ a. The tree vertices are Bool ⊕ (Fin a ⊕ Fin a), host vertices are Fin (2 * a + 2), and the palette is Fin 3. Colourings range over every assignment on unordered edges, and the copy ranges over all vertex equivalences and all candidate omitted colours.",
+    "nonvacuity": "The complete host admits constant colourings and the tree and host have equal finite cardinality. At the witness count IsLeast requires actual membership. Each smaller positive count quantifies over an inhabited colouring domain and requires a colour and a copy for each colouring.",
+    "preparer": "site-publication-4d0b8532b03bdc71bfed2f1227e1713edc2eacb2",
+    "reviewer": "site-review-JsJdMoN9hUDXdfyyvz8xdvEP4m66gqpjWFo8VoZ_RY4",
+    "source_sha256": "d714815ea6b12f8dcb81e5e9c205c554156006cf8251f0b6cd0d92326338774c",
+    "target_digest": "cf22f8d6ac2b025a526d70713cf3a7144bdc5fd70b6770cf60b72a33649da693"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Section 9, Problem 9.1, first sentence, p. 7",
+    "path": "README.md",
+    "prior_credit": "Khamseh and Safareh posed the question and bounded the answer between 2 and 10. Trureturing's Problem91.result gives the exact value 6 using an avoiding colouring on 14 vertices and the exclusion of each positive count below 6.",
+    "revision": "4d0b8532b03bdc71bfed2f1227e1713edc2eacb2",
+    "sha256": "d714815ea6b12f8dcb81e5e9c205c554156006cf8251f0b6cd0d92326338774c"
+  },
+  "source_digest": "d714815ea6b12f8dcb81e5e9c205c554156006cf8251f0b6cd0d92326338774c",
+  "sources": {
+    "README.md": {
+      "sha256": "d714815ea6b12f8dcb81e5e9c205c554156006cf8251f0b6cd0d92326338774c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- The graph and spanning-copy definitions follow Trureturing's SixLeafWitness\n   (Apache-2.0). -/\n\nopen SimpleGraph\n\nabbrev Problem91BalancedDoubleStarColoring (a : Nat) := TopEdgeLabeling (Fin (2 * a + 2)) (Fin 3)\n\nabbrev Problem91BalancedDoubleStarVertices (a : Nat) := Bool ⊕ (Fin a ⊕ Fin a)\n\n/-- The central edge and the two disjoint sets of pendant edges. -/\ndef problem91BalancedDoubleStar (a : Nat) : SimpleGraph (Problem91BalancedDoubleStarVertices a) where\n  Adj u v :=\n    match u, v with\n    | .inl b, .inl d => b ≠ d\n    | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n    | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n    | .inr _, .inr _ => False\n  symm := ⟨by\n    intro u v\n    rcases u with (u | (u | u)) <;> rcases v with (v | (v | v))\n    all_goals first | exact Ne.symm | exact id⟩\n  loopless := ⟨by rintro (b | (i | i)) <;> simp⟩\n\n/-- A spanning copy whose tree edges omit one of the three available colours. -/\ndef Problem91HasSpanningDoubleStarCopy {a : Nat} (χ : Problem91BalancedDoubleStarColoring a) : Prop :=\n  ∃ (c : Fin 3) (f : Problem91BalancedDoubleStarVertices a ≃ Fin (2 * a + 2)),\n    (problem91BalancedDoubleStar a).map f.toEmbedding ≤ (χ.labelGraph c)ᶜ\n\ndef problem91AvoidingLeafCounts : Set Nat :=\n  {a | 1 ≤ a ∧ ∃ χ : Problem91BalancedDoubleStarColoring a, ¬ Problem91HasSpanningDoubleStarCopy χ}\n\n/-- Khamseh and Safareh, Problem 9.1, first sentence. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast problem91AvoidingLeafCounts 6\n",
+    "state": "preparing",
+    "target_digest": "cf22f8d6ac2b025a526d70713cf3a7144bdc5fd70b6770cf60b72a33649da693"
+  },
+  "target_id": "proposition"
+}
