@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cf22f8d6ac2b025a526d70713cf3a7144bdc5fd70b6770cf60b72a33649da693",
-      "source": {
-        "revision": "4d0b8532b03bdc71bfed2f1227e1713edc2eacb2",
-        "path": "README.md",
-        "sha256": "d714815ea6b12f8dcb81e5e9c205c554156006cf8251f0b6cd0d92326338774c",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Section 9, Problem 9.1, first sentence, p. 7",
-        "prior_credit": "Khamseh and Safareh posed the question and bounded the answer between 2 and 10. Trureturing's Problem91.result gives the exact value 6 using an avoiding colouring on 14 vertices and the exclusion of each positive count below 6."
-      },
       "reading": {
         "en": {
           "statement": "Prove that the least positive integer $a$ for which $R^3_2(D(a,a))>2a+2$ is $6$. Equivalently, exhibit a three-colouring of $K_{14}$ with no colour-omitting copy of $D(6,6)$ and prove that for each $a\\in\\{1,2,3,4,5\\}$ every three-colouring of $K_{2a+2}$ contains a colour-omitting copy of $D(a,a)$.",
@@ -36,7 +23,44 @@
           "title": "三色染色下平衡双星首次出现 Ramsey 超额的叶数",
           "value": "该值确定了每侧叶数首次达到多少时，只取与双星同阶的完全图便无法保证每种三色边染色都含有遗漏颜色的副本。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero is excluded, one gives a four-vertex path, and five is the largest count ruled out by minimality. The witness at six uses fourteen host vertices. Below the tree order a copy is impossible. At the tree order a copy spans. Above six the least-element claim imposes no additional case decisions.",
+        "correspondence": {
+          "conclusion": "There is an avoiding colouring of the fourteen-vertex complete graph for six leaves per centre. At each positive count below six, every colouring at the tree’s vertex count contains a colour-omitting copy. Consequently the first strict excess occurs at six.",
+          "correspondence": "At the tree’s order an injective copy spans by finite cardinality. Restricting a colouring to smaller complete subgraphs proves monotonicity of the Ramsey guarantee, so strict excess is equivalent to membership of the formal avoidance set. The membership part of IsLeast is the six-leaf witness and its lower-bound part is equivalent to the five universal colouring guarantees.",
+          "definitions": "The paper’s double star in Section 1 specializes to equal leaf counts. The target uses a disjoint sum of two centres and two leaf sets. TopEdgeLabeling models total edge-colouring of a complete graph. An equivalence and the graph inclusion in the complement of one colour class model a spanning subgraph copy omitting that colour.",
+          "hypotheses": "The leaf count is a positive natural number. The graph is finite and simple, the host is complete on as many vertices as the tree, and three colours are available with unused colours permitted. The copy is edge-preserving and extra host edges are permitted.",
+          "reviewer": "site-review-JsJdMoN9hUDXdfyyvz8xdvEP4m66gqpjWFo8VoZ_RY4",
+          "scope": "The registered target answers the first sentence of Problem 9.1. It implies equality with the vertex bound at one through five and strict excess at six. The classification asked for in the second sentence overlaps these results at two through six. Its cases seven through nine and eleven through twenty-seven except fifteen require further results beyond this minimum. Problem 9.2 is outside this target.",
+          "source_statement": "Amir Khamseh and Mohammad Hassan Safareh, arXiv:2612.18292v1, Section 9, Problem 9.1, first sentence, paper page 7 as located by README.md. The fixed HTML anchors the problem at S9.Thmtheorem1. The first sentence asks for the least leaf count yielding strict excess over the tree’s order and records the range from two through ten. README.md states the answer and both equivalent obligations."
+        },
+        "dependencies": "The target solely imports Mathlib. The interpretation uses its finite types, SimpleGraph, TopEdgeLabeling, graph complement and map, and IsLeast. The source bridge is the finite same-order injection-to-bijection fact and restriction of complete-graph colourings. The target comment credits Trureturing’s SixLeafWitness under Apache-2.0. The prior approval identifies Problem91.avoidingLeafCounts and Problem91.result at revision 25e5f6258a4ce0d198de3f95d91fef6637777101 as the pinned proof bridge references. That approval was reused for the matching target digest.",
+        "domains": "Natural leaf counts with the guard 1 ≤ a. The tree vertices are Bool ⊕ (Fin a ⊕ Fin a), host vertices are Fin (2 * a + 2), and the palette is Fin 3. Colourings range over every assignment on unordered edges, and the copy ranges over all vertex equivalences and all candidate omitted colours.",
+        "evidence": {
+          "audit_sha256": "ae38a850d777de13f5eadf73a4465a1345a69d8f95fbefec34daee7ecc2778d5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "68d1f2331999146da09316d18da90a9b8a2afb67496a8c2730933f435d6ef198"
+        },
+        "nonvacuity": "The complete host admits constant colourings and the tree and host have equal finite cardinality. At the witness count IsLeast requires actual membership. Each smaller positive count quantifies over an inhabited colouring domain and requires a colour and a copy for each colouring.",
+        "preparer": "site-publication-4d0b8532b03bdc71bfed2f1227e1713edc2eacb2",
+        "reviewer": "site-review-JsJdMoN9hUDXdfyyvz8xdvEP4m66gqpjWFo8VoZ_RY4",
+        "source_sha256": "d714815ea6b12f8dcb81e5e9c205c554156006cf8251f0b6cd0d92326338774c",
+        "target_digest": "cf22f8d6ac2b025a526d70713cf3a7144bdc5fd70b6770cf60b72a33649da693"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Section 9, Problem 9.1, first sentence, p. 7",
+        "path": "README.md",
+        "prior_credit": "Khamseh and Safareh posed the question and bounded the answer between 2 and 10. Trureturing's Problem91.result gives the exact value 6 using an avoiding colouring on 14 vertices and the exclusion of each positive count below 6.",
+        "revision": "4d0b8532b03bdc71bfed2f1227e1713edc2eacb2",
+        "sha256": "d714815ea6b12f8dcb81e5e9c205c554156006cf8251f0b6cd0d92326338774c"
+      },
+      "state": "ready",
+      "target_digest": "cf22f8d6ac2b025a526d70713cf3a7144bdc5fd70b6770cf60b72a33649da693"
     }
   }
 }
